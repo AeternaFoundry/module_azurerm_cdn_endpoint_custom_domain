@@ -32,11 +32,51 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cdn_endpoint_custom_domains : (
+        can(regex("^[a-zA-Z0-9]+(-*[a-zA-Z0-9])*$", v.name))
+      )
+    ])
+    error_message = ""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_endpoint_custom_domains : (
         length(v.host_name) > 0
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_endpoint_custom_domains : (
+        v.cdn_managed_https == null || (contains(["Dedicated", "Shared"], v.cdn_managed_https.certificate_type))
+      )
+    ])
+    error_message = "must be one of: Dedicated, Shared"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_endpoint_custom_domains : (
+        v.cdn_managed_https == null || (contains(["IPBased", "ServerNameIndication"], v.cdn_managed_https.protocol_type))
+      )
+    ])
+    error_message = "must be one of: IPBased, ServerNameIndication"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_endpoint_custom_domains : (
+        v.cdn_managed_https == null || (v.cdn_managed_https.tls_version == null || (contains(["TLS12"], v.cdn_managed_https.tls_version)))
+      )
+    ])
+    error_message = "must be one of: TLS12"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cdn_endpoint_custom_domains : (
+        v.user_managed_https == null || (v.user_managed_https.tls_version == null || (contains(["TLS12"], v.user_managed_https.tls_version)))
+      )
+    ])
+    error_message = "must be one of: TLS12"
+  }
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
