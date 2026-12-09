@@ -14,6 +14,16 @@ resource "azurerm_cdn_endpoint_custom_domain" "cdn_endpoint_custom_domains" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "user_managed_https" {
     for_each = each.value.user_managed_https != null ? [each.value.user_managed_https] : []
     content {

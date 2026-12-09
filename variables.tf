@@ -10,6 +10,11 @@ Optional:
         - certificate_type (required)
         - protocol_type (required)
         - tls_version (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - user_managed_https (block):
         - key_vault_secret_id (required)
         - tls_version (optional)
@@ -24,6 +29,12 @@ EOT
       protocol_type    = string
       tls_version      = optional(string)
     }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
     user_managed_https = optional(object({
       key_vault_secret_id = string
       tls_version         = optional(string)
@@ -35,7 +46,7 @@ EOT
         can(regex("^[a-zA-Z0-9]+(-*[a-zA-Z0-9])*$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[a-zA-Z0-9]+(-*[a-zA-Z0-9])*$"
   }
   validation {
     condition = alltrue([
