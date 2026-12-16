@@ -62,7 +62,7 @@ EOT
         v.cdn_managed_https == null || (contains(["Dedicated", "Shared"], v.cdn_managed_https.certificate_type))
       )
     ])
-    error_message = "must be one of: Dedicated, Shared"
+    error_message = "must be one of: \"Dedicated\", \"Shared\""
   }
   validation {
     condition = alltrue([
@@ -70,7 +70,7 @@ EOT
         v.cdn_managed_https == null || (contains(["IPBased", "ServerNameIndication"], v.cdn_managed_https.protocol_type))
       )
     ])
-    error_message = "must be one of: IPBased, ServerNameIndication"
+    error_message = "must be one of: \"IPBased\", \"ServerNameIndication\""
   }
   validation {
     condition = alltrue([
@@ -78,7 +78,7 @@ EOT
         v.cdn_managed_https == null || (v.cdn_managed_https.tls_version == null || (contains(["TLS12"], v.cdn_managed_https.tls_version)))
       )
     ])
-    error_message = "must be one of: TLS12"
+    error_message = "must be one of: \"TLS12\""
   }
   validation {
     condition = alltrue([
@@ -86,7 +86,7 @@ EOT
         v.user_managed_https == null || (v.user_managed_https.tls_version == null || (contains(["TLS12"], v.user_managed_https.tls_version)))
       )
     ])
-    error_message = "must be one of: TLS12"
+    error_message = "must be one of: \"TLS12\""
   }
   # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
